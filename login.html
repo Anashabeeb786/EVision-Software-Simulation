@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | EVision</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 10%,#1b3558 0,#091321 45%,#07101d 100%);font-family:Inter,Segoe UI,Arial,sans-serif;color:#edf5ff}
+.shell{width:min(940px,100%);min-height:560px;display:grid;grid-template-columns:1.05fr .95fr;border:1px solid #2a405f;border-radius:23px;overflow:hidden;background:#101d30;box-shadow:0 25px 80px #0007}
+.visual{padding:48px;background:linear-gradient(145deg,#142e49,#0b192a);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.visual:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #45dfd033;border-radius:50%;right:-110px;bottom:-110px;box-shadow:0 0 0 35px #45dfd011,0 0 0 75px #45dfd00a}
+.brand{font-size:23px;font-weight:800;letter-spacing:.3px}.bolt{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#45dfd0,#82aaff);color:#071321;margin-right:10px}
+.visual h1{font-size:38px;line-height:1.12;margin:0 0 14px;max-width:420px}.visual p{color:#a9bad1;max-width:400px;line-height:1.7}.eyebrow{color:#45dfd0;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:14px}.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:350px;margin-top:28px}.mini div{border:1px solid #34506e;background:#0b1a2caa;border-radius:12px;padding:13px;font-size:12px;color:#a9bad1}.mini b{display:block;color:#edf5ff;font-size:17px;margin-bottom:3px}
+.formside{padding:48px;display:flex;flex-direction:column;justify-content:center}.formside h2{font-size:27px;margin:0 0 7px}.muted{color:#9aacc5;font-size:13px;margin:0 0 28px}.field{margin-bottom:17px}.field label{display:block;font-size:12px;color:#b5c5da;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid #344b69;border-radius:10px;background:#0a1728;color:#edf5ff;outline:none}.field input:focus{border-color:#45dfd0;box-shadow:0 0 0 3px #45dfd01a}.submit{width:100%;border:0;border-radius:10px;padding:13px;background:linear-gradient(100deg,#45dfd0,#82aaff);color:#071321;font-weight:800;font-size:14px;cursor:pointer;margin-top:4px}.error{background:#3b2029;border:1px solid #75404c;color:#ffadb7;border-radius:9px;padding:10px 12px;font-size:12px;margin-bottom:16px}.credentials{margin-top:22px;border:1px dashed #3a5271;background:#0c192b;border-radius:11px;padding:13px;font-size:11px;color:#9aacc5;line-height:1.8}.credentials b{color:#edf5ff}.disclaimer{font-size:10px;color:#788da9;margin-top:22px;line-height:1.5}
+@media(max-width:720px){.shell{grid-template-columns:1fr}.visual{padding:28px;min-height:300px}.visual h1{font-size:29px}.formside{padding:30px}.mini{margin-top:15px}}
+</style></head>
+<body>
+<div class="shell">
+<section class="visual">
+<div class="brand"><span class="bolt">⚡</span>EVision</div>
+<div><div class="eyebrow">SMART EV CHARGING OPTIMIZER</div><h1>Intelligent energy. Smarter charging.</h1><p>Sign in to explore the software simulation dashboard for sensor telemetry, Edge AI prediction concepts and smart charging load management.</p>
+<div class="mini"><div><b>IoT</b>Sensor monitoring concept</div><div><b>Edge AI</b>Prediction demo</div></div></div>
+<div style="font-size:10px;color:#8297b2">INDUSTRY INTERNSHIP PROJECT · GM UNIVERSITY</div>
+</section>
+<section class="formside">
+<div class="eyebrow">WELCOME BACK</div><h2>Sign in to EVision</h2><p class="muted">Use the demonstration account to open the project dashboard.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="POST" action="/login">
+<div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Enter username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required></div>
+<button class="submit" type="submit">Sign in to dashboard →</button>
+</form>
+<div class="credentials"><b>Demo login credentials</b><br>Username: <b>admin</b><br>Password: <b>EVision@123</b></div>
+<div class="disclaimer">Demo authentication for a local academic prototype only. Do not use these credentials or the included session secret for a public production deployment. The dashboard data is simulated.</div>
+</section>
+</div>
+</body></html>
